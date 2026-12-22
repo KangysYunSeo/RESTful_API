@@ -2,6 +2,7 @@ package com.example.demo.service;
 
 import com.example.demo.dto.MemberRequest;
 import com.example.demo.dto.MemberResponse;
+import com.example.demo.exception.NotFoundException;
 import com.example.demo.model.Member;
 import com.example.demo.repository.MemberRepository;
 import lombok.RequiredArgsConstructor;
@@ -40,5 +41,10 @@ public class MemberService {
                 .stream()
                 .map(this::mapToMemberResponse)
                 .toList();
+    }
+
+    public MemberResponse findById(Long id) {
+        Member member = memberRepository.findById(id).orElseThrow(NotFoundException::new);
+        return mapToMemberResponse(member);
     }
 }
