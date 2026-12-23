@@ -5,11 +5,13 @@ import com.example.demo.dto.MemberResponse;
 import com.example.demo.exception.NotFoundException;
 import com.example.demo.model.Member;
 import com.example.demo.repository.MemberRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
+import java.lang.classfile.constantpool.MemberRefEntry;
 import java.util.List;
 
 @Service
@@ -79,6 +81,7 @@ public class MemberService {
         memberRepository.delete(member);
     }
 
+    @Transactional
     public List<MemberResponse> createBatch(List<MemberRequest> memberRequests){
         return memberRequests.stream().map(this::create).toList();
     }

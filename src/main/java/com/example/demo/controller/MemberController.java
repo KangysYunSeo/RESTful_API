@@ -24,24 +24,24 @@ public class MemberController {
     private final MemberService memberService;
     private final ArticleService articleService;
 
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public MemberResponse post(@RequestBody MemberRequest memberRequest) {
-//        return memberRepository.save(member);
-        return memberService.create(memberRequest);
-    }
+//    @PostMapping
+//    @ResponseStatus(HttpStatus.CREATED)
+//    public MemberResponse post(@RequestBody MemberRequest memberRequest) {
+//       return memberRepository.save(member);
+//        return memberService.create(memberRequest);
+//    }
 
-    @GetMapping
-    public List<MemberResponse> getAll() {
+//    @GetMapping
+//    public List<MemberResponse> getAll() {
 //        return memberRepository.findAll();
-        return memberService.findAll();
-    }
+//        return memberService.findAll();
+//    }
 
-    @GetMapping("/{id}")
-    public MemberResponse get(@PathVariable("id") Long id) {
-//        return memberRepository.findById(id).orElse(null);
-        return memberService.findById(id);
-    }
+//    @GetMapping("/{id}")
+//    public MemberResponse get(@PathVariable("id") Long id) {
+//     return memberRepository.findById(id).orElse(null);
+//        return memberService.findById(id);
+//    }
 
     @PutMapping("/{id}")
     public MemberResponse put(@PathVariable("id") Long id, @RequestBody MemberRequest memberRequest) {
@@ -60,11 +60,11 @@ public class MemberController {
         memberService.deleteById(id);
     }
 
-    @PostMapping("/{id}/articles")
-    @ResponseStatus(HttpStatus.CREATED)
-    public ArticleResponse postArticle(@PathVariable("id") Long id, @RequestBody ArticleRequest articleRequest) {
-        return articleService.create(id, articleRequest);
-    }
+//    @PostMapping("/{id}/articles")
+//    @ResponseStatus(HttpStatus.CREATED)
+//    public ArticleResponse postArticle(@PathVariable("id") Long id, @RequestBody ArticleRequest articleRequest) {
+//        return articleService.create(id, articleRequest);
+//    }
 
 //    @GetMapping("/{id}/articles")
 //    public void getArticle(@PathVariable("id") Long id, HttpServletResponse response) throws ServletException, IOException {
