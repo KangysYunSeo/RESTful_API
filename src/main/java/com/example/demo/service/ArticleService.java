@@ -11,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.io.NotActiveException;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -31,14 +32,28 @@ public class ArticleService {
                 .build();
     }
 
-    public ArticleResponse create(Long memberId, ArticleRequest articleRequest){
-        Member member = memberRepository.findById(memberId)
-                .orElseThrow(NotFoundException::new);
+    public ArticleResponse create(Long memberId, ArticleRequest articleRequest) {
+        Member member = memberRepository.findById(memberId).orElseThrow(NotFoundException::new);
         Article article = Article.builder()
                 .title(articleRequest.getTitle())
                 .description(articleRequest.getDescription())
                 .member(member).build();
         articleRepository.save(article);
         return mapToArticleResponse(article);
+    }
+
+    public List<ArticleResponse> findAll() {
+        return articleRepository.findAll()
+                .stream()
+                .map(this::mapToArticleResponse)
+                .toList();
+    }
+
+    public List<ArticleResponse> findByMemberId(Long memberId) {
+        Member member = memberRepository.findById(memberId).orElseThrow(NotFoundException::new);
+        return articleRepository.findByMember(member)
+                .stream()
+                .map(this::mapToArticleResponse)
+                .toList();
     }
 }
