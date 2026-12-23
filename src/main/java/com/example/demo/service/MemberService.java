@@ -78,4 +78,8 @@ public class MemberService {
         Member member = memberRepository.findById(id).orElseThrow(NotFoundException::new);
         memberRepository.delete(member);
     }
+
+    public List<MemberResponse> createBatch(List<MemberRequest> memberRequests){
+        return memberRequests.stream().map(this::create).toList();
+    }
 }

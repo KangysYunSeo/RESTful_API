@@ -77,4 +77,11 @@ public class MemberController {
                 .getServletContext()
                 .getRequestDispatcher("/api/articles?memberId=" + id).forward(request, response);
     }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public List<MemberResponse> postBatch(
+            @RequestBody List<MemberRequest> memberRequests){
+        return memberService.createBatch(memberRequests);
+    }
 }
