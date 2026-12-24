@@ -20,68 +20,63 @@ import java.util.List;
 @RequestMapping("/api/members")
 @RequiredArgsConstructor
 public class MemberController {
-    //    private final MemberRepository memberRepository;
-    private final MemberService memberService;
-    private final ArticleService articleService;
+        private final MemberService memberService;
+        private final ArticleService articleService;
 
 //    @PostMapping
 //    @ResponseStatus(HttpStatus.CREATED)
 //    public MemberResponse post(@RequestBody MemberRequest memberRequest) {
-//       return memberRepository.save(member);
 //        return memberService.create(memberRequest);
 //    }
 
-//    @GetMapping
-//    public List<MemberResponse> getAll() {
+        @PostMapping
+        @ResponseStatus(HttpStatus.CREATED)
+        public List<MemberResponse> postBatch(@RequestBody List<MemberRequest> memberRequests) {
+            return memberService.createBatch(memberRequests);
+        }
+
+        @GetMapping
+        public List<MemberResponse> getAll() {
 //        return memberRepository.findAll();
-//        return memberService.findAll();
-//    }
+            return memberService.findAll();
+        }
 
-//    @GetMapping("/{id}")
-//    public MemberResponse get(@PathVariable("id") Long id) {
-//     return memberRepository.findById(id).orElse(null);
-//        return memberService.findById(id);
-//    }
+        @GetMapping("/{id}")
+        public MemberResponse get(@PathVariable("id") Long id) {
+//        return memberRepository.findById(id).orElse(null);
+            return memberService.findById(id);
+        }
 
-    @PutMapping("/{id}")
-    public MemberResponse put(@PathVariable("id") Long id, @RequestBody MemberRequest memberRequest) {
-//        return memberRepository.save(member);
-        return memberService.update(id, memberRequest);
-    }
+        @PutMapping("/{id}")
+        public MemberResponse put(@PathVariable("id") Long id, @RequestBody MemberRequest memberRequest) {
+            return memberService.update(id, memberRequest);
+        }
 
-    @PatchMapping("/{id}")
-    public MemberResponse patch(@PathVariable("id") Long id, @RequestBody MemberRequest memberRequest) {
-        return memberService.patch(id, memberRequest);
-    }
+        @PatchMapping("/{id}")
+        public MemberResponse patch(@PathVariable("id") Long id, @RequestBody MemberRequest memberRequest) {
+            return memberService.patch(id, memberRequest);
+        }
 
-    @DeleteMapping("/{id}")
-    public void delete(@PathVariable("id") Long id) {
-//        memberRepository.deleteById(id);
-        memberService.deleteById(id);
-    }
+        @DeleteMapping("/{id}")
+        public void delete(@PathVariable("id") Long id) {
+            memberService.deleteById(id);
+        }
 
-//    @PostMapping("/{id}/articles")
-//    @ResponseStatus(HttpStatus.CREATED)
-//    public ArticleResponse postArticle(@PathVariable("id") Long id, @RequestBody ArticleRequest articleRequest) {
-//        return articleService.create(id, articleRequest);
-//    }
+        @PostMapping("/{id}/articles")
+        @ResponseStatus(HttpStatus.CREATED)
+        public ArticleResponse postArticle(@PathVariable("id") Long id, @RequestBody ArticleRequest articleRequest) {
+            return articleService.create(id, articleRequest);
+        }
 
 //    @GetMapping("/{id}/articles")
 //    public void getArticle(@PathVariable("id") Long id, HttpServletResponse response) throws ServletException, IOException {
 //        response.sendRedirect("/api/articles?memberId=" + id);
 //    }
 
-    @GetMapping("/{id}/articles")
-    public void getArticle(@PathVariable("id") Long id, HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        request.getSession()
-                .getServletContext()
-                .getRequestDispatcher("/api/articles?memberId=" + id).forward(request, response);
+        @GetMapping("/{id}/articles")
+        public void getArticle(@PathVariable("id") Long id, HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+            request.getSession()
+                    .getServletContext()
+                    .getRequestDispatcher("/api/articles?memberId=" + id).forward(request, response);
+        }
     }
-
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public List<MemberResponse> postBatch(
-            @RequestBody List<MemberRequest> memberRequests){
-        return memberService.createBatch(memberRequests);
-    }
-}
