@@ -67,8 +67,11 @@ public class MemberControllerTests {
                 .andReturn();
 
         // (5) 반환된 결과는 다시 ObjectMapper를 사용해 JSON에서 Object로 변환
-        List<MemberResponse> memberResponses = objectMapper.readValue(mvcResult.getResponse().getContentAsString(), new TypeReference<>() {
-        });
+        List<MemberResponse> memberResponses = objectMapper
+                .readValue(mvcResult
+                        .getResponse()
+                        .getContentAsString(), new TypeReference<>() {
+                });
 
         // (6) AssertJ를 사용해 검증
         assertThat(memberResponses.size()).isEqualTo(2L);
